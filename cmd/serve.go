@@ -20,7 +20,7 @@ func NewCmdServe() *xli.Command {
 			s := vand.NewServer(c.Packages)
 
 			x := otx.From(ctx)
-			h := otxhttp.NewHandler(x, otxhttp.BoundaryLogger()(s), "vand")
+			h := otxhttp.NewHandler(x, otxhttp.BoundaryLogger(x)(s), "vand")
 
 			return http.ListenAndServe(c.Server.Addr, newServeMux(h))
 		}),
